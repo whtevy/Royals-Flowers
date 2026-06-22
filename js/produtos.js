@@ -1,9 +1,3 @@
-/*======================================
-        ROYALS FLOWERS
-          PRODUTOS.JS
-=======================================*/
-
-// Support both `.products-grid` and `.grid` selectors used across pages
 const grid = document.querySelector(".products-grid") || document.querySelector('.grid');
 
 const inputPesquisa = document.querySelector("#pesquisa");
@@ -13,10 +7,6 @@ const filtroCategoria = document.querySelector("#categoria");
 const filtroCor = document.querySelector("#cor");
 
 const filtroPreco = document.querySelector("#ordenar");
-
-/*============================
-CARREGAR PRODUTOS
-=============================*/
 
 function carregarProdutos(lista){
 
@@ -107,10 +97,6 @@ function carregarProdutos(lista){
 
 carregarProdutos(vestidos);
 
-/*============================
-PESQUISA
-=============================*/
-
 function pesquisar(){
 
     let texto=inputPesquisa.value.toLowerCase();
@@ -138,11 +124,6 @@ if(inputPesquisa){
 inputPesquisa.addEventListener("keyup",pesquisar);
 
 }
-
-/*============================
-FILTRO CATEGORIA
-=============================*/
-
 function filtrarCategoria(){
 
     let valor=filtroCategoria.value;
@@ -167,10 +148,6 @@ filtroCategoria.addEventListener("change",filtrarCategoria);
 
 }
 
-/*============================
-FILTRO COR
-=============================*/
-
 function filtrarCor(){
 
     let valor=filtroCor.value;
@@ -194,10 +171,6 @@ if(filtroCor){
 filtroCor.addEventListener("change",filtrarCor);
 
 }
-
-/*============================
-ORDENAR
-=============================*/
 
 function ordenar(){
 
@@ -235,10 +208,6 @@ filtroPreco.addEventListener("change",ordenar);
 
 }
 
-/*============================
-FAVORITOS
-=============================*/
-
 function favoritar(id){
 
     let favoritos=
@@ -262,10 +231,6 @@ function favoritar(id){
     alert("Vestido adicionado aos favoritos ❤️");
 
 }
-
-/*============================
-CARRINHO
-=============================*/
 
 function adicionarCarrinho(id){
 
@@ -302,10 +267,6 @@ function adicionarCarrinho(id){
     mostrarToast();
 
 }
-
-/*============================
-TOAST
-=============================*/
 
 function mostrarToast(){
 

@@ -117,10 +117,6 @@ behavior:"smooth"
 
 });
 
-// ==============================
-// SCROLL SUAVE DOS LINKS
-// ==============================
-
 document.querySelectorAll('a[href^="#"]').forEach(link=>{
 
 link.addEventListener("click",(e)=>{
@@ -143,10 +139,6 @@ behavior:"smooth"
 
 });
 
-// ==============================
-// EFEITO HOVER NOS CARDS
-// ==============================
-
 const cards=document.querySelectorAll(".product-card");
 
 cards.forEach(card=>{
@@ -167,10 +159,6 @@ card.style.setProperty("--y",`${y}px`);
 
 });
 
-// ==============================
-// LOADER
-// ==============================
-
 window.addEventListener("load",()=>{
 
 const loader=document.querySelector(".loader");
@@ -190,3 +178,35 @@ loader.remove();
 });
 
 console.log("Royals Flowers carregada com sucesso.");
+
+const formulario = document.querySelector("form");
+
+const popup = document.getElementById("mensagemSucesso");
+
+const fechar = document.getElementById("fecharPopup");
+
+formulario.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    popup.classList.add("active");
+
+    formulario.reset();
+
+});
+
+fechar.addEventListener("click", function(){
+
+    popup.classList.remove("active");
+
+});
+
+popup.addEventListener("click", function(e){
+
+    if(e.target === popup){
+
+        popup.classList.remove("active");
+
+    }
+
+});

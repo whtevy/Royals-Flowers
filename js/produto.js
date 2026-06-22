@@ -1,16 +1,7 @@
-/*======================================
-        ROYALS FLOWERS
-          PRODUTO.JS
-======================================*/
-
-// Obtém o ID da URL
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id"));
-
-// Procura o vestido
 const vestido = vestidos.find(v => v.id === id);
 
-// Elementos da página
 const imgPrincipal = document.querySelector("#imagemPrincipal");
 const miniaturas = document.querySelector(".miniaturas");
 
@@ -45,7 +36,6 @@ if(vestido){
 
     imgPrincipal.src = vestido.imagem;
 
-    // Galeria
     vestido.imagens.forEach(imagem=>{
 
         miniaturas.innerHTML += `
@@ -57,7 +47,6 @@ if(vestido){
 
     });
 
-    // Tamanhos
     vestido.tamanhos.forEach(tamanho=>{
 
         tamanhos.innerHTML += `
@@ -75,19 +64,11 @@ if(vestido){
 
 }
 
-/*=========================
-TROCA IMAGEM
-=========================*/
-
 function trocarImagem(imagem){
 
     imgPrincipal.src = imagem;
 
 }
-
-/*=========================
-ZOOM
-=========================*/
 
 imgPrincipal.addEventListener("mousemove",(e)=>{
 
@@ -107,10 +88,6 @@ imgPrincipal.addEventListener("mouseleave",()=>{
 
 });
 
-/*=========================
-SELEÇÃO TAMANHO
-=========================*/
-
 document.addEventListener("click",(e)=>{
 
     if(e.target.classList.contains("tamanho")){
@@ -124,10 +101,6 @@ document.addEventListener("click",(e)=>{
     }
 
 });
-
-/*=========================
-ADICIONAR CARRINHO
-=========================*/
 
 function comprar(){
 
@@ -164,10 +137,6 @@ function comprar(){
     alert("Produto adicionado ao carrinho!");
 
 }
-
-/*=========================
-FAVORITO
-=========================*/
 
 function favorito(){
 
